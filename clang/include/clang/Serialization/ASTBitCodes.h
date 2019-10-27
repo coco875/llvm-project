@@ -1100,6 +1100,12 @@ enum PredefinedTypeIDs {
 #include "clang/Basic/WebAssemblyReferenceTypes.def"
   // Sentinel value. Considered a predefined type but not useable as one.
   PREDEF_TYPE_LAST_ID
+
+  /// The '__uint48_t' type.
+  PREDEF_TYPE_UINT48_ID,
+
+  /// The '__int48_t' type.
+  PREDEF_TYPE_INT48_ID,
 };
 
 /// The number of predefined type IDs that are reserved for
@@ -1224,6 +1230,12 @@ enum PredefinedDeclIDs {
 
   /// The internal '__type_pack_element' template.
   PREDEF_DECL_TYPE_PACK_ELEMENT_ID = 17,
+
+  /// The signed 48-bit integer type.
+  PREDEF_DECL_INT_48_ID = 18,
+
+  /// The unsigned 48-bit integer type.
+  PREDEF_DECL_UNSIGNED_INT_48_ID = 19,
 };
 
 /// The number of declaration IDs that are predefined.
