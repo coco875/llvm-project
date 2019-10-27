@@ -17,6 +17,7 @@
 #include "llvm/ADT/SmallBitVector.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/CodeGen/GlobalISel/LegacyLegalizerInfo.h"
+#include "llvm/CodeGen/GlobalISel/LegalizerHelper.h"
 #include "llvm/CodeGen/LowLevelType.h"
 #include "llvm/CodeGen/MachineMemOperand.h"
 #include "llvm/CodeGen/TargetOpcodes.h"
@@ -34,7 +35,6 @@ extern cl::opt<bool> DisableGISelLegalityCheck;
 
 class MachineFunction;
 class raw_ostream;
-class LegalizerHelper;
 class MachineInstr;
 class MachineRegisterInfo;
 class MCInstrInfo;
@@ -1291,6 +1291,14 @@ public:
   virtual bool legalizeCustom(LegalizerHelper &Helper,
                               MachineInstr &MI) const {
     llvm_unreachable("must implement this if custom action is used");
+  }
+  virtual LegalizerHelper::LegalizeResult
+  legalizeCustom(MachineInstr &MI, MachineRegisterInfo &MRI,
+                 MachineIRBuilder &MIRBuilder, GISelChangeObserver &Observer,
+                 LegalizerHelper &Helper) const {
+    return legalizeCustom(Helper, MI)
+               ? LegalizerHelper::Legalized
+               : LegalizerHelper::UnableToLegalize;
   }
 
   /// \returns true if MI is either legal or has been legalized and false if not
