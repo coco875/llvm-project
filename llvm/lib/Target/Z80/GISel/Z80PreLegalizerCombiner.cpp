@@ -26,12 +26,12 @@
 using namespace llvm;
 
 #define Z80PRELEGALIZERCOMBINERHELPER_GENCOMBINERHELPER_DEPS
-#include "Z80GenGICombiner.inc"
+#include "Z80GenPreLegalizeGICombiner.inc"
 #undef Z80PRELEGALIZERCOMBINERHELPER_GENCOMBINERHELPER_DEPS
 
 namespace {
 #define Z80PRELEGALIZERCOMBINERHELPER_GENCOMBINERHELPER_H
-#include "Z80GenGICombiner.inc"
+#include "Z80GenPreLegalizeGICombiner.inc"
 #undef Z80PRELEGALIZERCOMBINERHELPER_GENCOMBINERHELPER_H
 
 class Z80PreLegalizerCombinerInfo : public CombinerInfo {
@@ -62,7 +62,7 @@ bool Z80PreLegalizerCombinerInfo::combine(GISelChangeObserver &Observer,
 }
 
 #define Z80PRELEGALIZERCOMBINERHELPER_GENCOMBINERHELPER_CPP
-#include "Z80GenGICombiner.inc"
+#include "Z80GenPreLegalizeGICombiner.inc"
 #undef Z80PRELEGALIZERCOMBINERHELPER_GENCOMBINERHELPER_CPP
 
 // Pass boilerplate
@@ -123,14 +123,13 @@ bool Z80PreLegalizerCombiner::runOnMachineFunction(MachineFunction &MF) {
 
 char Z80PreLegalizerCombiner::ID = 0;
 INITIALIZE_PASS_BEGIN(Z80PreLegalizerCombiner, DEBUG_TYPE,
-                      "Combine Z80 machine instrs before legalization",
-                      false, false)
+                      "Combine Z80 machine instrs before legalization", false,
+                      false)
 INITIALIZE_PASS_DEPENDENCY(TargetPassConfig)
 INITIALIZE_PASS_DEPENDENCY(GISelKnownBitsAnalysis)
 INITIALIZE_PASS_END(Z80PreLegalizerCombiner, DEBUG_TYPE,
                     "Combine Z80 machine instrs before legalization", false,
                     false)
-
 
 namespace llvm {
 FunctionPass *createZ80PreLegalizeCombiner(bool IsOptNone) {
