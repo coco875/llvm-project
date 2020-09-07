@@ -276,6 +276,7 @@ public:
     Constraint_ZB,
     Constraint_ZC,
     Constraint_Zy,
+    Constraint_V,
 
     // Address constraints
     Constraint_p,
@@ -445,6 +446,8 @@ public:
       return "o";
     case InlineAsm::Constraint_v:
       return "v";
+    case InlineAsm::Constraint_V:
+      return "V";
     case InlineAsm::Constraint_Q:
       return "Q";
     case InlineAsm::Constraint_R:
