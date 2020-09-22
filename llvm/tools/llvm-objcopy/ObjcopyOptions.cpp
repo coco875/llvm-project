@@ -337,6 +337,9 @@ static const StringMap<MachineInfo> TargetMap{
     // LoongArch
     {"elf32-loongarch", {ELF::EM_LOONGARCH, false, true}},
     {"elf64-loongarch", {ELF::EM_LOONGARCH, true, true}},
+    // Z80
+    {"elf32-z80", {ELF::EM_Z80, false, true}},
+    {"elf32-ez80", {ELF::EM_Z80, false, true}},
 };
 
 static Expected<TargetInfo>
