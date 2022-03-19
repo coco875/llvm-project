@@ -253,7 +253,8 @@ namespace CallingConv {
     Z80_LibCall_BC = 109,
     Z80_LibCall_L = 110,
     Z80_LibCall_F = 111,
-    Z80_TIFlags = 112,
+    Z80_LibCall_16 = 112,
+    Z80_TIFlags = 113,
 
     /// The highest possible calling convention ID. Must be some 2^k - 1.
     MaxID = 1023
