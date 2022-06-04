@@ -245,16 +245,18 @@ namespace CallingConv {
     /// placement. Preserves active lane values for input VGPRs.
     AMDGPU_CS_ChainPreserve = 105,
 
+    /// Calling convention for passing an OS-defined constant in the IY register.
+    Z80_TIFlags = 106,
+
     /// Calling conventions used for special Z80 rtlib functions
     /// which pass in registers and save all registers.
-    Z80_LibCall = 106,
-    Z80_LibCall_AB = 107,
-    Z80_LibCall_AC = 108,
-    Z80_LibCall_BC = 109,
-    Z80_LibCall_L = 110,
-    Z80_LibCall_F = 111,
-    Z80_LibCall_16 = 112,
-    Z80_TIFlags = 113,
+    Z80_LibCall = 107,
+    Z80_LibCall_AB = 108,
+    Z80_LibCall_AC = 109,
+    Z80_LibCall_BC = 110,
+    Z80_LibCall_L = 111,
+    Z80_LibCall_F = 112,
+    Z80_LibCall_16 = 113,
 
     /// The highest possible calling convention ID. Must be some 2^k - 1.
     MaxID = 1023
